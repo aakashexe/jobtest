@@ -1,0 +1,16 @@
+csv1: test1.csv
+csv2: test2.csv
+primary_key: id,name
+exclude_columns: timestamp,updated_at
+db_path: comparison.db
+
+# Performance settings
+performance:
+  memory_limit: 8GB
+  threads: 8
+  summary_csv:             "output/summary_report.csv"
+  log_file:                "output/reconciliation.log"
+  polars_threads: 8     # Polars thread pool size
+  duckdb_threads: 8     # DuckDB thread pool size
+  # chunk_size: 500000  # Uncomment for chunked/streaming mode on multi-GB files
+  #                     # Rows are processed in slices; peak RAM ≈ chunk_size × row_bytes
